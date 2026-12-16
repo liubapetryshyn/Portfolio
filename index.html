@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Liuba Petryshyn — 3D & Motion Designer</title>
+<meta name="claude:search" content="Portfolio website of a 3D and motion designer. Browse 2D and 3D motion projects in a filterable grid or list, open case-study pages, read the about and CV pages, and contact the designer. Bilingual English and Ukrainian, white editorial look with colourful hand-cut label tabs, similar to a printed CV.">
+<style>
+/* Design tokens */
+:root{--bg:#fff;--bg2:#F4F4F1;--ink:#1A1A1A;--acc:#1A1A1A;--graphite:#1A1A1A;--paper:#fff;
+--pink:#E48A9A;--blue:#8F9FD3;--mint:#A8D5C8;--lime:#E6FF73;--violet:#F0A8F5;--orange:#EE9D5C;
+--display:'Helvetica Neue',Helvetica,Arial,sans-serif;--mono:'Helvetica Neue',Helvetica,Arial,sans-serif;
+--pad:clamp(16px,3vw,44px);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.4 var(--mono);overflow-x:hidden}
+a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+h1,h2,h3{font-family:var(--display);margin:0;line-height:.92;letter-spacing:-.045em;font-weight:700}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:var(--ink);color:var(--bg);padding:8px;z-index:99}
+header{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:calc(env(safe-area-inset-top,0px) + 12px) var(--pad) 12px;background:var(--bg);border-bottom:1px solid var(--ink)}
+.logo{font:700 13px var(--display);text-decoration:none;letter-spacing:-.02em}
+nav{display:flex;gap:clamp(8px,2vw,28px);align-items:center;flex-wrap:wrap;justify-content:flex-end}
+nav a,.lang button{text-decoration:none;position:relative;font-size:12px}
+nav a::after{content:"";position:absolute;left:0;bottom:-2px;height:3px;width:100%;background:var(--pink);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+nav a:hover::after,nav a[aria-current]::after{transform:scaleX(1)}
+.lang button{opacity:.5;padding:2px 4px}.lang button[aria-pressed=true]{opacity:1;text-decoration:underline;text-underline-offset:4px}
+main{padding-top:64px;min-height:100vh}
+section,.wrap{padding:var(--pad)}
+.mono{font:400 13px/1.35 var(--mono)}
+/* hero */
+.hero{min-height:calc(100vh - 64px);display:flex;flex-direction:column;justify-content:space-between;background:#fff;border-bottom:1px solid var(--ink);position:relative;overflow:hidden}
+.hero h1{font-size:clamp(44px,12vw,190px);margin-top:6vh;text-shadow:-.05em -.04em 0 var(--pink),.06em .07em 0 var(--lime),.12em .03em 0 var(--orange)}
+.hero .row{display:grid;grid-template-columns:1fr 1fr;gap:var(--pad);align-items:end}
+.hero h2{font-size:clamp(16px,2.6vw,38px);max-width:14ch}
+@media(max-width:700px){.hero .row{grid-template-columns:1fr}}
+/* section headings = coloured tilted labels */
+.sech{display:flex;justify-content:space-between;align-items:center;margin-bottom:var(--pad);gap:12px;flex-wrap:wrap}
+.sech h2,.sh h2,.cv .r>b{display:inline-block;width:auto;max-width:none;font:400 clamp(18px,2vw,26px)/1 var(--display);letter-spacing:-.02em;text-transform:lowercase;padding:16px 38px;color:var(--ink);background:var(--pink);transform:rotate(-2deg);justify-self:start;align-self:start}
+.sh:nth-of-type(3n+2) h2{background:var(--blue);transform:rotate(1.5deg)}
+.sh:nth-of-type(3n+3) h2{background:var(--lime)}
+/* media */
+.m{position:relative;overflow:hidden;background:var(--ink);display:block;width:100%}
+.m canvas,.m video,.m img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.m iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.m iframe.bg{pointer-events:none}.ctl[hidden]{display:none}
+.m .tag{position:absolute;left:8px;bottom:8px;background:var(--paper);color:var(--ink);padding:1px 6px;font-size:10px}
+/* grid */
+.g{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--pad);align-items:start}
+.card{display:block;text-decoration:none;position:relative}
+.card .meta{display:flex;justify-content:space-between;gap:8px;margin-top:8px;border-top:1px solid var(--ink);padding-top:6px}
+.card h3{font-size:clamp(16px,2vw,26px);margin-top:6px;line-height:1.15;padding-bottom:10px}
+.card:nth-child(3n+2) h3{text-decoration:underline;text-decoration-color:var(--pink);text-decoration-thickness:6px;text-underline-offset:6px}
+.card:nth-child(3n+3) h3{text-decoration:underline;text-decoration-color:var(--blue);text-decoration-thickness:6px;text-underline-offset:6px}
+.card .m{transition:transform .4s cubic-bezier(.2,.7,.2,1)}.card:hover .m{transform:translate(-6px,-6px);box-shadow:6px 6px 0 var(--pink)}
+.g .card:nth-child(7n+1){grid-column:1/8}.g .card:nth-child(7n+2){grid-column:9/13;margin-top:10vh}
+.g .card:nth-child(7n+3){grid-column:2/7}.g .card:nth-child(7n+4){grid-column:7/13;margin-top:6vh}
+.g .card:nth-child(7n+5){grid-column:1/5}.g .card:nth-child(7n+6){grid-column:6/10;margin-top:8vh}
+.g .card:nth-child(7n+7){grid-column:3/11}
+.g.home .card:nth-child(5){grid-column:4/10;margin-top:0}
+@media(max-width:800px){.g .card:nth-child(n),.g.home .card:nth-child(5){grid-column:1/-1;margin-top:0}}
+.card.v .m{max-width:min(100%,420px)}
+/* list */
+.l{border-top:1px solid var(--ink)}
+.l .row{display:grid;grid-template-columns:60px 1fr auto;gap:16px;align-items:baseline;padding:18px 0;border-bottom:1px solid var(--ink);text-decoration:none;transition:padding .3s,background .3s}
+.l .row:hover{padding-left:16px;background:var(--lime)}
+.l h3{font-size:clamp(22px,4.6vw,64px)}
+.prev{position:fixed;pointer-events:none;z-index:15;width:260px;opacity:0;transition:opacity .2s;border:2px solid var(--ink)}
+.prev.on{opacity:1}
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+.tools button{border:1px solid var(--ink);padding:6px 12px}
+.tools button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+/* project */
+.pt{font-size:clamp(40px,11vw,170px);overflow-wrap:anywhere;margin:var(--pad) 0}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border-top:1px solid var(--ink)}
+.facts div{padding:10px 10px 10px 0;border-bottom:1px solid var(--ink)}.facts b{display:block;font-weight:700;opacity:.55}
+.film{margin:var(--pad) 0;background:var(--ink)}
+.film .m{max-height:80vh}
+.ctl{display:flex;gap:16px;padding:8px 12px;background:var(--ink);color:var(--paper)}
+.sh{display:grid;grid-template-columns:1fr 2fr;gap:22px clamp(28px,4vw,76px);padding:clamp(26px,4vw,56px) 0}
+.mosaic{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:25px 22px;width:100%;max-width:820px;padding:9px 12px 27px 8px;align-items:start}
+.mosaic>img,.mosaic>.concept-text,.mosaic>.ph{min-width:0;box-shadow:5px 5px 0 rgba(0,0,0,.1);transition:transform .25s ease,box-shadow .25s ease}
+.mosaic>img{display:block;width:100%;height:230px;object-fit:contain;padding:9px;border:1px solid var(--ink);background:#F6F7F2}
+.mosaic>img:nth-child(3n+2){background:#FFF5EE}.mosaic>img:nth-child(3n+3){background:#E9E9FB}
+.mosaic>:nth-child(4n+1){transform:rotate(-2deg) translateY(7px)}
+.mosaic>:nth-child(4n+2){transform:rotate(2.1deg) translateY(30px)}
+.mosaic>:nth-child(4n+3){transform:rotate(1.2deg) translate(16px,9px);width:92%}
+.mosaic>:nth-child(4n+4){transform:rotate(-1.4deg) translate(1px,32px);width:96%}
+.mosaic>:is(img,.concept-text):hover{position:relative;z-index:2;box-shadow:8px 8px 0 rgba(0,0,0,.22)}
+.concept-text{min-height:230px;border:1px solid var(--ink);background:var(--bg2);padding:22px;display:flex;flex-direction:column;justify-content:center;overflow-wrap:anywhere}
+.concept-text h3{font-size:clamp(17px,1.6vw,22px);line-height:1.2;margin:0 0 12px;display:inline;align-self:flex-start;background:var(--lime);padding:5px 12px;transform:rotate(-2deg)}
+.concept-text p{font-size:13px;line-height:1.5;margin:0}
+@media(max-width:800px){.sh{grid-template-columns:1fr}.mosaic{max-width:100%;gap:22px 18px}}
+@media(max-width:520px){.mosaic{grid-template-columns:1fr;gap:22px;padding:6px 5px 12px}.mosaic>:nth-child(n){width:100%;transform:none}.mosaic>img{height:auto;min-height:190px;max-height:280px}.concept-text{min-height:0}}
+.next{display:block;text-decoration:none;background:var(--bg2);padding:var(--pad);border-top:1px solid var(--ink);color:var(--ink)}
+.next h2{font-size:clamp(34px,9vw,140px);margin:12px 0 var(--pad)}
+.next .m{max-width:520px}
+/* about / contact */
+.two{display:grid;grid-template-columns:5fr 7fr;gap:var(--pad)}
+@media(max-width:800px){.two{grid-template-columns:1fr}}
+.portrait{aspect-ratio:3/4;display:grid;place-items:center;text-align:center;padding:0}
+.portrait img{display:block;width:100%;height:100%;object-fit:cover;filter:grayscale(1)}
+.big{font-size:clamp(28px,7vw,110px)}
+ul.sp{list-style:none;padding:0;margin:0;font:700 clamp(18px,2.6vw,34px)/1.3 var(--display)}
+ul.sp li{border-bottom:1px solid var(--ink);padding:8px 0}
+.btn{display:inline-block;border:2px solid var(--ink);padding:10px 18px;text-decoration:none;background:var(--ink);color:var(--bg);margin:4px 8px 4px 0;transition:transform .2s,background .2s,color .2s}
+.btn:hover{background:var(--lime);color:var(--ink);transform:translate(-3px,-3px)}
+.cta{background:var(--ink);color:var(--bg)}.cta .btn{background:var(--bg);color:var(--ink);border-color:var(--bg)}.cta .btn:hover{background:var(--lime)}
+.dot{display:inline-block;width:10px;height:10px;background:var(--pink);margin-right:8px;animation:bl 1.6s steps(2) infinite}
+@keyframes bl{50%{opacity:.2}}
+footer{padding:var(--pad);border-top:1px solid var(--ink);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+/* CV */
+.cv .r{display:grid;grid-template-columns:220px 1fr;gap:16px;padding:18px 0}
+.cv .r:nth-of-type(2)>b{background:var(--blue);transform:rotate(1.5deg)}
+.cv .r:nth-of-type(3)>b{background:var(--mint)}
+.cv .r:nth-of-type(4)>b{background:var(--lime);transform:rotate(1.5deg)}
+.cv .r:nth-of-type(5)>b{background:var(--violet)}
+.cv .r:nth-of-type(6)>b{background:var(--orange);transform:rotate(1.5deg)}
+.cv .r p{margin:0 0 .6em}.cv .r ul{margin:0;padding-left:1.1em}
+@media(max-width:800px){.cv .r{grid-template-columns:1fr}}
+textarea{width:100%;min-height:320px;background:var(--bg);color:var(--ink);border:1px solid var(--ink);font:12px var(--mono);padding:8px}
+/* cursor */
+#cur{position:fixed;left:0;top:0;width:14px;height:14px;background:var(--pink);z-index:50;pointer-events:none;transition:width .25s,height .25s;display:none;margin:-7px 0 0 -7px;font-size:10px;text-align:center;color:var(--ink);line-height:20px}
+#cur.big{width:64px;height:64px;margin:-32px 0 0 -32px;line-height:64px;background:var(--lime)}
+@media(hover:hover) and (pointer:fine){#cur{display:block}body.cc,body.cc *{cursor:none!important}}
+#toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 14px;z-index:60;opacity:0;transition:opacity .3s}
+#toast.on{opacity:1}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.45s}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}::view-transition-group(*){animation:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<div id="cur" aria-hidden="true"></div><div class="prev" id="prev" aria-hidden="true"></div><div id="toast" role="status"></div>
+<header>
+<a class="logo" href="#home" data-c>LIUBA&nbsp;PETRYSHYN</a>
+<nav aria-label="Main" id="nav"></nav>
+</header>
+<main id="app" tabindex="-1"></main>
+
+<!-- CMS data: edit here, or use #admin to edit in-page and export JSON. -->
+<script type="application/json" id="cms">
+{
+  "site": {
+    "name": "Liuba Petryshyn",
+    "email": "liubov.petryshyn@gmail.com",
+    "available": true,
+    "social": [
+      ["Instagram", "https://www.instagram.com/liiuuba/"],
+      ["Behance", "https://www.behance.net/liubapetryshyn"],
+      ["Vimeo", "https://vimeo.com/user261345512"],
+      ["LinkedIn", "https://www.linkedin.com/in/liuba-petryshyn-9a2603293/"]
+    ],
+    "cvPdf": "LiubaPetryshyn-MotionDesigner.pdf",
+    "portrait": "portrait.png"
+  },
+  "projects": [
+    {
+      "slug": "uanimals-2d",
+      "title": "UAnimals 2D Project",
+      "cat": "2D",
+      "fmt": "16/9",
+      "year": "2026",
+      "role": "2D Motion Designer",
+      "client": "UAnimals",
+      "soft": "Adobe After Effects, Adobe Illustrator",
+      "deliv": "30 second 2D Campaign Animation",
+      "vimeo": "https://vimeo.com/1255632431?share=copy",
+      "video": "",
+      "cover": "",
+      "concept": [
+        {"src": "media/UAnimals/moodboard.png", "alt": "Moodboard"},
+        {"src": "media/UAnimals/storyboard.png", "alt": "Storyboard"}
+      ],
+      "details": [
+        {"src": "media/UAnimals/ff.png", "alt": "Final Frame"}
+      ],
+      "published": true
+    },
+    {
+      "slug": "2d-walkcycle",
+      "title": "2D Walkcycle",
+      "cat": "2D",
+      "fmt": "16/9",
+      "year": "2026",
+      "role": "2D Motion Designer",
+      "soft": "Adobe After Effects, Adobe Illustrator",
+      "deliv": "2D Character Animation, Walk Cycle",
+      "vimeo": "https://vimeo.com/1255634032",
+      "video": "",
+      "cover": "",
+      "published": true
+    },
+    {
+      "slug": "typography-animation",
+      "title": "Typography Animation",
+      "cat": "2D",
+      "fmt": "16/9",
+      "year": "2026",
+      "role": "2D Motion Designer",
+      "soft": "Adobe After Effects, Adobe Illustrator",
+      "deliv": "Kinetic Typography, 2D Motion Graphics",
+      "vimeo": "https://vimeo.com/1255634273",
+      "video": "",
+      "cover": "",
+      "published": true
+    },
+    {
+      "slug": "severance-opening",
+      "title": "Severance Opening",
+      "cat": "3D",
+      "fmt": "1/1",
+      "year": "2026",
+      "role": "3D Motion Designer",
+      "soft": "Cinema 4D, Redshift, Adobe After Effects",
+      "deliv": "3D Title Sequence, Opening Animation",
+      "vimeo": "https://vimeo.com/1255634460",
+      "video": "",
+      "cover": "",
+      "published": true
+    },
+    {
+      "slug": "happy-paw-3d",
+      "title": "Happy Paw 3D Project",
+      "cat": "3D",
+      "fmt": "9/16",
+      "year": "2026",
+      "role": "3D Motion Designer",
+      "client": "Happy Paw",
+      "soft": "Cinema 4D, Redshift, Adobe After Effects",
+      "deliv": "3D Campaign Animation, Social Media Video (9:16)",
+      "vimeo": "https://vimeo.com/1255635839",
+      "video": "",
+      "cover": "",
+      "concept": [
+        {"src": "media/HappyPaw/moodboard1.png", "alt": "Moodboard"},
+        {"src": "media/HappyPaw/moodboard2.png", "alt": "Moodboard"},
+        {"src": "media/HappyPaw/storyboard.png", "alt": "Storyboard"},
+        {
+          "title": "Concept",
+          "text": "A playful 3D campaign exploring how small acts of kindness can make a meaningful difference. The animation follows a donation as it becomes tangible support for animal shelters, highlighting the value of regular giving. Soft materials, warm colors, and seamless transitions create an approachable, engaging visual story."
+        }
+      ],
+      "details": [
+        {"src": "media/HappyPaw/sfx.png", "alt": "Sound Design"},
+        {"src": "media/HappyPaw/ff.png", "alt": "Final Frame"}
+      ],
+      "published": true
+    },
+    {
+      "slug": "gurtok-bird-candle",
+      "title": "Gurtok Bird & Candle Animation",
+      "cat": "3D",
+      "fmt": "16/9",
+      "year": "2026",
+      "role": "3D Motion Designer",
+      "soft": "Cinema 4D, Redshift, Adobe After Effects",
+      "deliv": "3D Product Animation, Promotional Video",
+      "vimeo": "https://vimeo.com/1255634728",
+      "video": "",
+      "cover": "",
+      "published": true
+    },
+    {
+      "slug": "gurtok-teapot-animation",
+      "title": "Gurtok Teapot Animation",
+      "cat": "3D",
+      "fmt": "16/9",
+      "year": "2026",
+      "role": "3D Motion Designer",
+      "soft": "Cinema 4D, Redshift, Adobe After Effects, Substance Painter",
+      "deliv": "3D Product Animation, Product Visualization",
+      "vimeo": "https://vimeo.com/1255634840",
+      "video": "",
+      "cover": "",
+      "published": true
+    }
+  ]
+}
+</script>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+let D=JSON.parse($('#cms').textContent),lang=(()=>{try{return localStorage.getItem('lang')||'en'}catch(e){return'en'}})(),view='grid',filter='all',cur=null;
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const T={en:{
+works:'Selected Works',about:'About',cv:'CV',contact:'Contact',
+role:'3D & Motion Designer',
+sub:'Exploring motion, form, material and visual storytelling.',
+lets:"Let's make something move.",have:'Need something in motion?',
+all:'All',view_all:'All works',grid:'Grid',list:'List',two:'2D Motion',three:'3D Motion',
+intro:'Introduction',film:'Hero film',concept:'Concept & art direction',bts:'Behind the scenes',details:'Visual details & final outcome',
+next:'Next project',year:'Year',roleL:'Role',client:'Client',soft:'Software',deliv:'Deliverables',credits:'Credits',
+ph:'Placeholder media',
+bio:"I'm Liuba, a 3D & Motion Designer with a background in Computer Science, working across 2D and 3D animation, product visualization, and visual storytelling. I enjoy bringing ideas to life through movement, materials, and thoughtful visual details. My work ranges from animated campaigns for UAnimals and Happy Paw to independent 3D projects exploring product design, textures, and cinematic presentation. I'm especially interested in product-focused animation and creating visuals that give objects their own character and story.",
+appr:'Creative approach',
+apprV:"I approach each project with curiosity and a willingness to experiment. I enjoy exploring how shape, color, texture, lighting, and movement can work together to create a distinctive visual experience. For me, motion design is not just about making things move — it's about creating atmosphere, communicating ideas, and making even the smallest details feel intentional.",
+spec:["2D Motion Graphics","3D Motion Design","Product Animation & Visualization","Visual Storytelling & Art Direction"],
+specL:'Specializations',
+avail:'Available for freelance projects',unav:'Not available right now',
+copy:'Copy email',copied:'Email copied',dl:'Download PDF résumé',
+play:'Play',pause:'Pause',full:'Fullscreen',snd:'Sound',
+empty:'No projects in this category yet.',open:'Open',
+cvProf:'profile',cvProj:'projects',cvSk:'skills',cvSw:'software',cvLg:'languages',cvEd:'education',
+cvP:'Motion Designer with a background in Computer Science, specializing in 2D and 3D animation, product visualization and visual storytelling. Combining creative thinking with technical expertise, I work across the production pipeline, from concept development to final animation and post-production. Experienced in working with real client briefs for brands and social initiatives.',
+cvSkills:['3D Modeling','2D/3D Animation','UV Mapping','PBR Texturing','Lighting & Rendering','Dynamic Simulations','Compositing','Concept Development','Visual Storytelling','Storyboarding','Animatics','Look Development','Art Direction'],
+cvLangs:['Ukrainian — native','English — B2+'],
+cvEdu:['Bachelor’s Degree in Computer Science, Ivan Franko National University of Lviv (2027)','Motion Design Course, SKVOT (2026)']},
+
+ua:{
+works:'Обрані роботи',about:'Про мене',cv:'Резюме',contact:'Контакти',
+role:'3D та моушн-дизайнерка',
+sub:'Досліджую рух, форму, матеріал і візуальні історії.',
+lets:'Давайте щось оживимо.',have:'Час оживити ваші ідеї!',
+all:'Усі',view_all:'Усі роботи',grid:'Сітка',list:'Список',two:'2D моушн',three:'3D моушн',
+intro:'Вступ',film:'Головний ролик',concept:'Концепція та арт-дирекція',bts:'За лаштунками',details:'Деталі та фінальний результат',
+next:'Наступний проєкт',year:'Рік',roleL:'Роль',client:'Клієнт',soft:'Софт',deliv:'Результат',credits:'Автори',
+ph:'Заглушка медіа',
+bio:'Я Люба, 3D та моушн-дизайнерка з освітою в Computer Science. Працюю з 2D і 3D анімацією, візуалізацією продуктів та візуальним сторітелінгом. Мені подобається оживляти ідеї через рух, матеріали та продумані візуальні деталі. Мої роботи — від анімованих кампаній для UAnimals і Happy Paw до самостійних 3D-проєктів про дизайн продуктів, текстури та кінематографічну подачу. Особливо цікавлюся продуктовою анімацією та візуалами, які дають предметам власний характер і історію.',
+appr:'Творчий підхід',
+apprV:'Я підходжу до кожного проєкту з цікавістю та готовністю експериментувати. Люблю досліджувати, як форма, колір, текстура, світло й рух разом створюють виразний візуальний досвід. Для мене моушн-дизайн — це не просто змусити речі рухатися, а створити атмосферу, передати ідею й зробити навіть найменші деталі виваженими.',
+spec:['2D моушн-графіка','3D моушн-дизайн','Анімація та візуалізація продуктів','Візуальний сторітелінг та арт-дирекція'],
+specL:'Спеціалізації',
+avail:'Відкрита до фріланс-проєктів',unav:'Наразі зайнята',
+copy:'Скопіювати email',copied:'Email скопійовано',dl:'Завантажити PDF резюме',
+play:'Грати',pause:'Пауза',full:'На весь екран',snd:'Звук',
+empty:'У цій категорії ще немає проєктів.',open:'Відкрити',
+cvProf:'профіль',cvProj:'проєкти',cvSk:'навички',cvSw:'софт',cvLg:'мови',cvEd:'освіта',
+cvP:'Моушн-дизайнерка з освітою в Computer Science, спеціалізуюсь на 2D та 3D анімації, візуалізації продуктів і візуальному сторітелінгу. Поєдную творче мислення з технічною експертизою та працюю на всіх етапах виробництва: від концепції до фінальної анімації й постпродакшну. Маю досвід роботи з реальними клієнтськими брифами для брендів і соціальних ініціатив.',
+cvSkills:['3D моделювання','2D/3D анімація','UV-розгортка','PBR-текстурування','Освітлення та рендеринг','Динамічні симуляції','Композитинг','Розробка концепції','Візуальний сторітелінг','Розкадрування','Аніматики','Look Development','Арт-дирекція'],
+cvLangs:['Українська — рідна','Англійська — B2+'],
+cvEdu:['Бакалавр Computer Science, ЛНУ імені Івана Франка (2027)','Курс моушн-дизайну, SKVOT (2026)']}};
+const t=k=>T[lang][k];
+const pad=n=>String(n).padStart(2,'0');
+const pubs=()=>D.projects.filter(p=>p.published!==false);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const desc=p=>(p.desc&&p.desc[lang])||'';
+const catL=p=>p.cat==='2D'?t('two'):t('three');
+const idx=p=>pubs().indexOf(p)+1;
+
+/* Media: Vimeo / video / cover, else generative canvas placeholder */
+function media(p,opts={}){
+ const r=p.fmt||'16/9';
+ let inner;
+ const mm=p.vimeo&&(opts.controls||!p.video)?String(p.vimeo).match(/(\d{6,})(?:\/|\?h=)?([a-f0-9]{8,})?/):null;
+ if(mm){const q=opts.controls?'title=0&byline=0&portrait=0&dnt=1':'background=1&autoplay=1&loop=1&muted=1&dnt=1';inner=`<iframe class="${opts.controls?'':'bg'}" src="https://player.vimeo.com/video/${mm[1]}?${q}${mm[2]?'&h='+mm[2]:''}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy" title="${esc(p.title)}"></iframe>`}
+ else if(p.video) inner=`<video src="${esc(p.video)}" ${p.cover?`poster="${esc(p.cover)}"`:''} muted loop playsinline preload="none" ${opts.auto?'autoplay':''} ${opts.controls?'':'data-hov'}></video>`;
+ else if(p.cover) inner=`<img src="${esc(p.cover)}" alt="${esc(p.title)}" loading="lazy">`;
+ else inner=`<canvas data-seed="${p.slug}" data-cat="${p.cat}" data-live="${opts.auto?1:0}" role="img" aria-label="${esc(p.title)} — ${t('ph')}"></canvas><span class="tag">${t('ph')}</span>`;
+ return `<span class="m" style="aspect-ratio:${r.replace('/',' / ')}">${inner}</span>`;
+}
+function hash(s){let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0}
+function draw(c,time){
+ const w=c.width=c.clientWidth*(devicePixelRatio>1?1.5:1)||300,h=c.height=c.clientHeight*(devicePixelRatio>1?1.5:1)||200,x=c.getContext('2d'),s=hash(c.dataset.seed),k=time/1000;
+ const pal=['#E48A9A','#8F9FD3','#fff','#1A1A1A'];x.fillStyle=pal[s%2?3:1];x.fillRect(0,0,w,h);
+ const u=Math.min(w,h);x.lineWidth=Math.max(2,u/90);x.strokeStyle=pal[(s>>3)%2?0:2];x.fillStyle=pal[2];
+ if(c.dataset.cat==='3D'){for(let i=0;i<5;i++){x.save();x.translate(w/2,h/2);x.rotate(k*.6+i*.5+(s%7));const q=u*(.14+i*.07);x.strokeRect(-q,-q,q*2,q*2);x.restore()}x.beginPath();x.arc(w/2+Math.sin(k*1.4)*u*.2,h/2,u*.09,0,7);x.fill()}
+ else{for(let i=0;i<7;i++){const y=h*(i+.5)/7,o=Math.sin(k*2+i*.7+(s%5))*w*.18;x.fillRect(w*.15+o,y-u*.02,w*.5,u*.04)}x.beginPath();x.arc(w*.5+Math.cos(k*2)*u*.25,h*.5,u*.08,0,7);x.stroke()}
+}
+const live=new Set();let raf;
+function loop(tm){live.forEach(c=>draw(c,tm));raf=live.size?requestAnimationFrame(loop):0}
+function startLive(c){live.add(c);if(!raf)raf=requestAnimationFrame(loop)}
+function stopLive(c){live.delete(c)}
+function hydrate(root=document){
+ const io=new IntersectionObserver(es=>es.forEach(e=>{const c=e.target;if(e.isIntersecting){draw(c,0);if(c.dataset.live==='1'&&!RM)startLive(c)}else stopLive(c)}),{rootMargin:'100px'});
+ $$('canvas[data-seed]',root).forEach(c=>io.observe(c));
+ $$('[data-hv]',root).forEach(el=>{
+  const on=()=>{$$('canvas',el).forEach(c=>!RM&&startLive(c));$$('video',el).forEach(v=>v.play().catch(()=>{}))},off=()=>{$$('canvas',el).forEach(stopLive);$$('video',el).forEach(v=>v.pause())};
+  el.addEventListener('mouseenter',on);el.addEventListener('mouseleave',off);el.addEventListener('focus',on);el.addEventListener('blur',off)});
+ $$('video[autoplay]',root).forEach(v=>RM&&v.pause());
+}
+
+/* Views */
+const card=p=>`<a class="card${p.fmt==='9/16'?' v':''}" href="#work-${p.slug}" data-c="${t('open')}" data-hv>${media(p)}<div class="meta mono"><span>${pad(idx(p))}</span><span>${catL(p)} · ${esc(p.year)}</span></div><h3>${esc(p.title)}</h3></a>`;
+function hero(){
+ const name=D.site.name.split(' ').map(w=>`<span style="display:block">${w}</span>`).join('');
+ return `<section class="hero"><div class="mono">[${esc(D.site.name)}] — ${D.site.available?`<i class="dot"></i>${t('avail')}`:t('unav')}</div><h1 aria-label="${esc(D.site.name)}">${name}</h1><div class="row"><h2>${t('role')}</h2><p style="max-width:34ch;margin:0 0 0 auto;font-size:15px">${t('sub')}</p></div></section>`;
+}
+function works(){
+ const list=pubs().filter(p=>filter==='all'||p.cat===filter);
+ const body=view==='grid'?`<div class="g">${list.map(card).join('')}</div>`:
+  `<div class="l">${list.map(p=>`<a class="row" href="#work-${p.slug}" data-c="${t('open')}" data-pv="${p.slug}"><span class="mono">${pad(idx(p))}</span><h3>${esc(p.title)}</h3><span class="mono">${catL(p)}</span></a>`).join('')}</div>`;
+ return `<section id="works"><div class="sech"><h2>${t('works')}</h2><div class="tools"><span role="group" aria-label="Filter">${[['all',t('all')],['2D','2D'],['3D','3D']].map(([k,l])=>`<button data-f="${k}" aria-pressed="${filter===k}">${l}</button>`).join('')}</span><span role="group" aria-label="View">${[['grid',t('grid')],['list',t('list')]].map(([k,l])=>`<button data-v="${k}" aria-pressed="${view===k}">${l}</button>`).join('')}</span></div></div>${list.length?body:`<p>${t('empty')}</p>`}</section>`;
+}
+function ctaBlock(h){return `<section class="cta"><h2 class="big">${h}</h2><p style="margin:var(--pad) 0 16px"><a class="btn" href="mailto:${esc(D.site.email)}" data-c>${esc(D.site.email)}</a><button class="btn" data-copy data-c>${t('copy')}</button></p><p class="mono">${D.site.social.map(([n,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener" style="margin-right:16px">${esc(n)}</a>`).join('')}</p></section>`}
+const V={
+ home:()=>hero()+`<section style="padding-bottom:calc(var(--pad)*2)"><div class="sech"><h2>${t('works')}</h2><a href="#works" class="mono">${t('view_all')}</a></div><div class="g home">${pubs().slice(0,5).map(card).join('')}</div></section>`+ctaBlock(t('lets')),
+ works:()=>works(),
+ about:()=>`<section class="two"><div class="portrait mono">${D.site.portrait?`<img src="${esc(D.site.portrait)}" alt="Portrait">`:'[PORTRAIT]'}</div><div><h1 class="big">${t('about')}</h1><p style="max-width:60ch;margin:var(--pad) 0">${t('bio')}</p><h2 style="font-size:22px;margin:24px 0 8px">${t('appr')}</h2><p style="max-width:60ch">${t('apprV')}</p><h2 style="font-size:22px;margin:32px 0 12px">${t('specL')}</h2><ul class="sp">${t('spec').map(s=>`<li>${s}</li>`).join('')}</ul><p style="margin-top:32px"><i class="dot"></i>${D.site.available?t('avail'):t('unav')}</p><a class="btn" href="#cv">${t('cv')}</a><a class="btn" href="#contact">${t('contact')}</a></div></section>`,
+ cv:()=>{
+  const ul=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+  const projs=pubs().map(p=>`<p><strong>${esc(p.title)}</strong> — ${esc(p.deliv||'')}, ${esc(p.year)}${p.client?', <strong>'+esc(p.client)+'</strong>':''}</p>`).join('');
+  return `<section class="cv"><h1 class="big">${t('cv')}</h1>
+<p style="margin:var(--pad) 0">${D.site.cvPdf?`<a class="btn" href="${esc(D.site.cvPdf)}" download>${t('dl')}</a>`:''}</p>
+<div class="r"><b>${t('cvProf')}</b><p>${t('cvP')}</p></div>
+<div class="r"><b>${t('cvProj')}</b><div>${projs}</div></div>
+<div class="r"><b>${t('cvSk')}</b>${ul(t('cvSkills'))}</div>
+<div class="r"><b>${t('cvSw')}</b>${ul(['Cinema 4D','Blender','Redshift','Substance 3D Painter','After Effects','TouchDesigner','Adobe Illustrator'])}</div>
+<div class="r"><b>${t('cvLg')}</b>${ul(t('cvLangs'))}</div>
+<div class="r"><b>${t('cvEd')}</b><div>${t('cvEdu').map(x=>`<p>${x}</p>`).join('')}</div></div>
+</section>`},
+ contact:()=>ctaBlock(t('have'))+`<section><p class="mono"><i class="dot"></i>${D.site.available?t('avail'):t('unav')}</p></section>`
+};
+function project(p){
+ const L=pubs(),i=L.indexOf(p),n=L[(i+1)%L.length];
+ const detailed=p.slug==='uanimals-2d'||p.slug==='happy-paw-3d';
+ const tiles=a=>a&&a.length?`<div class="mosaic">${a.map(x=>
+  typeof x==='string'?`<div class="ph mono">${esc(x)} — ${t('ph')}</div>`:
+  x.text?`<div class="concept-text"><h3>${esc(x.title||'Concept')}</h3><p>${esc(x.text)}</p></div>`:
+  `<img src="${esc(x.src)}" alt="${esc(x.alt||'')}" loading="lazy">`
+ ).join('')}</div>`:'';
+ const sec=(h,a)=>a&&a.length?`<div class="sh"><h2>${h}</h2>${tiles(a)}</div>`:'';
+ return `<div class="wrap"><div class="mono">${pad(i+1)} / ${pad(L.length)} — ${catL(p)}</div><h1 class="pt">${esc(p.title)}</h1>
+<div class="two" style="grid-template-columns:${detailed&&desc(p)?'1fr 1fr':'1fr'}">${detailed&&desc(p)?`<p style="max-width:50ch;margin:0 0 var(--pad)">${esc(desc(p))}</p>`:''}<div class="facts mono">${[['year',p.year],['roleL',p.role],['client',p.client],['soft',p.soft],['deliv',p.deliv],['credits',p.credits]].filter(([k,v])=>v&&String(v).trim()&&!String(v).startsWith('[')).map(([k,v])=>`<div><b>${t(k)}</b>${esc(v)}</div>`).join('')}</div></div>
+<div class="film" id="film"><div style="view-transition-name:proj">${media(p,{auto:1,controls:1})}</div><div class="ctl mono"${p.vimeo?' hidden':''}><button data-ctl="play" data-c>${t('pause')}</button><button data-ctl="full" data-c>${t('full')}</button><button data-ctl="snd" data-c aria-pressed="false">${t('snd')}: off</button></div></div>
+${detailed?(sec(t('concept'),p.concept||[])+sec(t('bts'),p.bts||[])+sec(t('details'),p.details||[])):''}</div>
+<a class="next" href="#work-${n.slug}" data-c="${t('open')}" data-hv><span class="mono">${t('next')} — ${pad(L.indexOf(n)+1)}</span><h2>${esc(n.title)}</h2>${media(n)}</a>`;
+}
+/* Router */
+function nav(){const h=location.hash.slice(1)||'home';$('#nav').innerHTML=[['works',t('works')],['about',t('about')],['cv',t('cv')],['contact',t('contact')]].map(([k,l])=>`<a href="#${k}" ${h===k?'aria-current="page"':''} data-c>${l}</a>`).join('')+`<span class="lang" role="group" aria-label="Language"><button data-l="en" aria-pressed="${lang==='en'}">EN</button>/<button data-l="ua" aria-pressed="${lang==='ua'}">UA</button></span>`}
+function render(){
+ const h=location.hash.slice(1)||'home';cur=h;document.documentElement.lang=lang==='ua'?'uk':'en';
+ let html,title='Liuba Petryshyn — 3D & Motion Designer';
+ if(h==='admin')html=admin();
+ else if(h.startsWith('work-')){const p=pubs().find(x=>'work-'+x.slug===h);if(p){html=project(p);title=p.title+' — '+D.site.name}else html=V.works()}
+ else html=(V[h]||V.home)();
+ document.title=title;
+ $('#app').innerHTML=html+`<footer class="mono"><span>© ${esc(D.site.name)}</span></footer>`;
+ nav();hydrate($('#app'));window.scrollTo(0,0);
+}
+function go(h,el){
+ if('#'+h===location.hash)return;
+ const run=()=>{location.hash=h;render()};
+ if(document.startViewTransition&&!RM){const m=el&&$('.m',el);if(m)m.style.viewTransitionName='proj';document.startViewTransition(run)}else run();
+}
+addEventListener('hashchange',()=>{if((location.hash.slice(1)||'home')!==cur)render()});
+function rerender(){const y=scrollY;render();scrollTo(0,y)}
+/* CMS editor */
+function admin(){return `<section><h1 class="big" style="font-size:clamp(28px,6vw,80px)">CMS</h1><p class="mono" style="max-width:70ch">Edit projects (add, reorder, rename, set <b>published</b>, add <b>vimeo</b> (video ID or link), <b>video</b> / <b>cover</b> URLs, <b>desc</b> {"en":"","ua":""}, <b>concept</b>/<b>bts</b>/<b>details</b> arrays of strings or {"src","alt"}). Apply updates the preview. Copy the JSON into the #cms block of the file to keep it.</p><textarea id="ed" spellcheck="false" aria-label="CMS JSON">${esc(JSON.stringify(D,null,1))}</textarea><p><button class="btn" id="apply">Apply</button><button class="btn" id="cj">Copy JSON</button></p></section>`}
+function toast(m){const e=$('#toast');e.textContent=m;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),1800)}
+/* Delegated events */
+document.addEventListener('click',e=>{
+ const a=e.target.closest('a[href^="#"]');
+ if(a&&a.getAttribute('href').length>1&&!e.metaKey&&!e.ctrlKey){e.preventDefault();go(a.getAttribute('href').slice(1),a.classList.contains('card')||a.classList.contains('next')?a:null);return}
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.l){lang=b.dataset.l;try{localStorage.setItem('lang',lang)}catch(x){}rerender()}
+ else if(b.dataset.f){filter=b.dataset.f;rerender()}
+ else if(b.dataset.v){const f=()=>{view=b.dataset.v;rerender()};document.startViewTransition&&!RM?document.startViewTransition(f):f()}
+ else if('copy' in b.dataset){navigator.clipboard?.writeText(D.site.email).then(()=>toast(t('copied')),()=>toast(D.site.email))||toast(D.site.email)}
+ else if(b.id==='apply'){try{D=JSON.parse($('#ed').value);toast('OK')}catch(x){toast('JSON error: '+x.message)}}
+ else if(b.id==='cj'){navigator.clipboard?.writeText($('#ed').value);toast('Copied')}
+ else if(b.dataset.ctl){const f=$('#film'),c=$('canvas',f),v=$('video',f);
+  if(b.dataset.ctl==='play'){const playing=b.textContent===t('pause');b.textContent=playing?t('play'):t('pause');if(v)playing?v.pause():v.play();if(c)playing?stopLive(c):startLive(c)}
+  if(b.dataset.ctl==='full'){const m=$('.m',f);(m.requestFullscreen||m.webkitRequestFullscreen||(()=>0)).call(m)}
+  if(b.dataset.ctl==='snd'){const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);b.textContent=t('snd')+': '+(on?'on':'off');if(v)v.muted=!on}}
+});
+/* List hover preview */
+const prev=$('#prev');
+document.addEventListener('mouseover',e=>{const r=e.target.closest('[data-pv]');if(!r){prev.classList.remove('on');return}
+ const p=pubs().find(x=>x.slug===r.dataset.pv);prev.innerHTML=media(p,{auto:1});hydrate(prev);prev.classList.add('on');const c=$('canvas',prev);if(c){draw(c,0);if(!RM)startLive(c)}});
+/* Cursor */
+const cu=$('#cur');
+if(matchMedia('(hover:hover) and (pointer:fine)').matches){document.body.classList.add('cc')}
+addEventListener('mousemove',e=>{const mx=e.clientX,my=e.clientY;cu.style.transform=`translate(${mx}px,${my}px)`;prev.style.transform=`translate(${Math.min(mx+24,innerWidth-290)}px,${my-80}px)`;
+ const c=e.target.closest('[data-c]');const txt=c&&c.dataset.c;cu.classList.toggle('big',!!txt);cu.textContent=txt||''});
+render();
+</script>
+</body>
+</html>
